@@ -12,9 +12,10 @@ import org.apache.kafka.common.serialization.Serializer;
 
 public final class AvroSerializersTestFixture {
 
+  // Only test JSON serializer in unit tests since binary serializer requires Schema Registry
   static final List<Serializer<GenericRecord>> SERIALIZER_LIST = List.of(
-    new GenericAvroRecordSerializer<>(),
-    new GenericAvroRecordBinarySerializer<>()
+    new GenericAvroRecordSerializer<>()
+    // GenericAvroRecordBinarySerializer requires a running Schema Registry - tested in integration tests
   );
 
   static final Pair<File, List<FieldValueMapping>> TEST_SUBENTITY_ARRAY = new Pair<>(

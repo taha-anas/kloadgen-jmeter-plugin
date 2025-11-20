@@ -24,6 +24,8 @@ public class GenericAvroRecordBinarySerializer<T extends GenericRecord> implemen
   private KafkaAvroSerializer innerSerializer;
 
   public GenericAvroRecordBinarySerializer() {
+    // Setup logical type conversions before creating the Confluent serializer
+    AvroSerializersUtil.setupLogicalTypesConversion();
     this.innerSerializer = new KafkaAvroSerializer();
   }
 

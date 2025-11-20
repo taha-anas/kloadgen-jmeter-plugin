@@ -495,8 +495,14 @@ public final class RandomObject {
   }
 
   private static long randomNumberWithLength(final int n) {
-    final long min = (long) Math.pow(10, n - 1.0);
-    return RandomUtils.nextLong(min, min * 10);
+    // Cap at 18 digits to prevent long overflow (Long.MAX_VALUE ~ 9.2 * 10^18)
+    final int safeN = Math.min(n, 18);
+
+    // For n=1, min=1, max=10; for n=2, min=10, max=100, etc.
+    final long min = (long) Math.pow(10, safeN - 1.0);
+    final long max = (long) Math.pow(10, safeN);
+
+    return RandomUtils.nextLong(min, max);
   }
 
 }

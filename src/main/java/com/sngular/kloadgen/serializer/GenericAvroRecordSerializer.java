@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.avro.generic.GenericData;
 import org.apache.avro.generic.GenericDatumWriter;
 import org.apache.avro.generic.GenericRecord;
 import org.apache.avro.io.DatumWriter;
@@ -27,19 +28,23 @@ public class GenericAvroRecordSerializer<T extends GenericRecord> implements Ser
 
   @Override
   public final byte[] serialize(final String topic, final T data) {
-    final DatumWriter<T> writer = new GenericDatumWriter<>(data.getSchema());
+    // Use GenericData.get() which has our logical type conversions registered
+    final DatumWriter<T> writer = new GenericDatumWriter<>(data.getSchema(), GenericData.get());
     try (var stream = new ByteArrayOutputStream()) {
       var jsonEncoder = EncoderFactory.get().jsonEncoder(data.getSchema(), stream);
       writer.write(data, jsonEncoder);
       jsonEncoder.flush();
       String rawJson = stream.toString(StandardCharsets.UTF_8);
+      log.debug("Raw JSON before decimal fixing: {}", rawJson);
       String fixedJson = AvroJsonDecimalFixer3.fixDecimals(rawJson, data.getSchema());
+      log.debug("Fixed JSON after decimal fixing: {}", fixedJson);
       return fixedJson.getBytes(StandardCharsets.UTF_8);
     } catch (final IOException ex) {
-      log.error("Serialization error:" + ex.getMessage(), ex);
+      log.error("Serialization IO error for topic {}: {}", topic, ex.getMessage(), ex);
       return new byte[0];
     } catch (final Exception ex) {
-      log.error("Decimal fixing error:" + ex.getMessage(), ex);
+      log.error("Decimal fixing error for topic {}: {}", topic, ex.getMessage(), ex);
+      ex.printStackTrace(); // Print stack trace to help debug
       return new byte[0];
     }
   }

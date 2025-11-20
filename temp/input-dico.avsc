@@ -1,0 +1,719 @@
+{
+  "type": "record",
+  "name": "InputDico",
+  "namespace": "effyis.partners.p2s.dico.input",
+  "doc": "Payment processing dictionary mapping internal fields to ISO 20022",
+  "fields": [
+    {
+      "name": "acquirer",
+      "type": {
+        "type": "record",
+        "name": "Acquirer",
+        "doc": "Acquirer institution information",
+        "fields": [
+          {
+            "name": "bankIdentificationNumber",
+            "type": "string",
+            "doc": "Bank Identification Number (P2S-00013)"
+          },
+          {
+            "name": "InstitutionId",
+            "type": "string",
+            "doc": "Bank ID of acquirer (P2S-00012)"
+          },
+          {
+            "name": "postalAddress",
+            "type": {
+              "type": "record",
+              "name": "PostalAddress",
+              "doc": "Acquirer postal address information",
+              "fields": [
+                {
+                  "name": "countryCode",
+                  "type": "string",
+                  "doc": "Acquirer Country (P2S-00014)"
+                }
+              ]
+            }
+          },
+          {
+            "name": "settlementCurrencyCode",
+            "type": "string",
+            "doc": "The currency of the settlement amount (P2S-00035)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "card",
+      "type": {
+        "type": "record",
+        "name": "Card",
+        "doc": "Card and payment instrument details",
+        "fields": [
+          {
+            "name": "applicationInterchangeProfile",
+            "type": ["null", "string"],
+            "doc": "Application Interchange Profile, defines card capabilities (P2S-00108)",
+            "default": null
+          },
+          {
+            "name": "issuerBIN",
+            "type": "string",
+            "doc": "Issuer Bank Identification Number for detecting card type, region, and rules (P2S-00015)"
+          },
+          {
+            "name": "primarylAccountNumber4D",
+            "type": "string",
+            "doc": "The masked (partially obfuscated) PAN of the card used for the transaction (P2S-00043)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chargebackData",
+      "type": {
+        "type": "record",
+        "name": "ChargebackData",
+        "doc": "Chargeback related information",
+        "fields": [
+          {
+            "name": "chargebackId",
+            "type": "string",
+            "doc": "Chargeback transaction id (P2S-00017)"
+          },
+          {
+            "name": "reasonCode",
+            "type": ["null", "string"],
+            "doc": "The reason code for the chargeback (P2S-00022)",
+            "default": null
+          },
+          {
+            "name": "representmentReasonCode",
+            "type": ["null", "string"],
+            "doc": "The reason for the representation (P2S-00025)",
+            "default": null
+          },
+          {
+            "name": "representmentSettlementDate",
+            "type": ["null", "string"],
+            "doc": "The date of the representation (P2S-00024)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "disputeData",
+      "type": {
+        "type": "record",
+        "name": "DisputeData",
+        "doc": "Dispute resolution information",
+        "fields": [
+          {
+            "name": "creationDateTime",
+            "type": ["null", "string"],
+            "doc": "The date the cardholder initiated the dispute (P2S-00019)",
+            "default": null
+          },
+          {
+            "name": "disputeQualification",
+            "type": ["null", "string"],
+            "doc": "Information related to the chargeback representation (P2S-00023)",
+            "default": null
+          },
+          {
+            "name": "totalAmount",
+            "type": [
+              "null",
+              {
+                "type": "record",
+                "name": "DisputeAmountType",
+                "doc": "Disputed amount with currency",
+                "fields": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "type": "bytes",
+                      "logicalType": "decimal",
+                      "precision": 20,
+                      "scale": 10
+                    },
+                    "doc": "The amount disputed by the cardholder (P2S-00021)"
+                  },
+                  {
+                    "name": "currency",
+                    "type": {
+                      "type": "string",
+                      "avro.java.string": "String"
+                    },
+                    "doc": "Currency of the disputed amount"
+                  }
+                ]
+              }
+            ],
+            "doc": "The amount disputed by the cardholder (P2S-00021)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "emv",
+      "type": {
+        "type": "record",
+        "name": "EMV",
+        "doc": "EMV chip transaction data",
+        "fields": [
+          {
+            "name": "applicationCryptogram",
+            "type": ["null", "string"],
+            "doc": "Cryptogram used in authorization (ARQC/TC/AAC) (P2S-00106)",
+            "default": null
+          },
+          {
+            "name": "cryptogramInformationData",
+            "type": ["null", "string"],
+            "doc": "Cryptogram Identifier, indicates the type of cryptogram (P2S-00107)",
+            "default": null
+          },
+          {
+            "name": "issuerActionCodeDefault",
+            "type": ["null", "string"],
+            "doc": "Issuer Action Code (indicates transaction outcome) (P2S-00105)",
+            "default": null
+          },
+          {
+            "name": "issuerActionCodeOnline",
+            "type": ["null", "string"],
+            "default": null
+          },
+          {
+            "name": "issuerActionCodeDenial",
+            "type": ["null", "string"],
+            "default": null
+          },
+          {
+            "name": "issuerApplicationData",
+            "type": ["null", "string"],
+            "doc": "Issuer Application Data, used for issuer-specific risk management (P2S-00109)",
+            "default": null
+          },
+          {
+            "name": "randomNumber",
+            "type": ["null", "string"],
+            "doc": "A unique sequence number for the transaction (P2S-00102)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "merchant",
+      "type": {
+        "type": "record",
+        "name": "Merchant",
+        "doc": "Merchant acceptance information",
+        "fields": [
+          {
+            "name": "merchantCategoryCode",
+            "type": "string",
+            "doc": "Merchant category code indicating the type of merchant (e.g., retail, restaurant) (P2S-00005)"
+          },
+          {
+            "name": "merchantProcessingId",
+            "type": "string",
+            "doc": "Unique ID of the merchant accepting the transaction (P2S-00001)"
+          },
+          {
+            "name": "merchantProcessingName",
+            "type": ["null", "string"],
+            "doc": "The name of the merchant (P2S-00006)",
+            "default": null
+          },
+          {
+            "name": "postalAddress",
+            "type": {
+              "type": "record",
+              "name": "MerchantPostalAddress",
+              "doc": "Merchant location information",
+              "fields": [
+                {
+                  "name": "countryCode",
+                  "type": "string",
+                  "doc": "The country where the merchant is located (P2S-00008)"
+                },
+                {
+                  "name": "townName",
+                  "type": ["null", "string"],
+                  "doc": "The city where the merchant is located (P2S-00007)",
+                  "default": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "originalTransactionData",
+      "type": {
+        "type": "record",
+        "name": "OriginalTransactionData",
+        "doc": "Original transaction reference data",
+        "fields": [
+          {
+            "name": "transactionReference",
+            "type": "string",
+            "doc": "Original transaction Id (P2S-00018)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "response",
+      "type": {
+        "type": "record",
+        "name": "Response",
+        "doc": "Transaction response information",
+        "fields": [
+          {
+            "name": "authorisationCode",
+            "type": "string",
+            "doc": "The authorization number returned by the issuer (P2S-00129)"
+          },
+          {
+            "name": "responseCode",
+            "type": ["null", "string"],
+            "doc": "Indicates whether offline authorization was used (P2S-00098)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "sponsoredMerchant",
+      "type": {
+        "type": "record",
+        "name": "SponsoredMerchant",
+        "doc": "Sub-merchant information",
+        "fields": [
+          {
+            "name": "finalMerchantId",
+            "type": ["null", "string"],
+            "doc": "Sub-merchant ID, used when there are multiple merchants under a single account (P2S-00002)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "terminal",
+      "type": {
+        "type": "record",
+        "name": "Terminal",
+        "doc": "Terminal acceptance information",
+        "fields": [
+          {
+            "name": "countryCode",
+            "type": "string",
+            "doc": "Country code of the transaction (P2S-00057)"
+          },
+          {
+            "name": "terminalCapabilities",
+            "type": ["null", "string"],
+            "doc": "Defines terminal capabilities (e.g., EMV, NFC) (P2S-00104)",
+            "default": null
+          },
+          {
+            "name": "terminalID",
+            "type": "string",
+            "doc": "ID of the terminal where the transaction was made (P2S-00003)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "threeDs",
+      "type": {
+        "type": "record",
+        "name": "ThreeDs",
+        "doc": "3D Secure authentication data",
+        "fields": [
+          {
+            "name": "threeDsProtocolVersion",
+            "type": ["null", "string"],
+            "doc": "Specifies the version of 3D Secure used (P2S-00111)",
+            "default": null
+          },
+          {
+            "name": "threeDsResultsCardholderAuthentication",
+            "type": ["null", "string"],
+            "doc": "Response from the issuer regarding authentication outcome (P2S-00113)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "token",
+      "type": {
+        "type": "record",
+        "name": "Token",
+        "doc": "Tokenized payment instrument data",
+        "fields": [
+          {
+            "name": "tokenPrimaryAccountNumber",
+            "type": ["null", "string"],
+            "doc": "Unique identifier for the payment instrument (P2S-00041)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "transactionContext",
+      "type": {
+        "type": "record",
+        "name": "TransactionContext",
+        "doc": "Transaction processing context",
+        "fields": [
+          {
+            "name": "cardDataEntryMode",
+            "type": "string",
+            "doc": "Technology entry mode (P2S-00085)"
+          },
+          {
+            "name": "cardholdeVerificationMethod",
+            "type": "string",
+            "doc": "Indicates if PIN verification was performed (P2S-00095)"
+          },
+          {
+            "name": "cardPresent",
+            "type": "boolean",
+            "doc": "Indicates whether the card was physically present during the transaction (P2S-00093)"
+          },
+          {
+            "name": "clearingLifeCycle",
+            "type": "string",
+            "doc": "Lifecycle of the transaction (P2S-00058)"
+          },
+          {
+            "name": "electronicCommerceAuthentication",
+            "type": ["null", "string"],
+            "doc": "Authentication method used in the wallet transaction (e.g., biometric, PIN) (P2S-00073)",
+            "default": null
+          },
+          {
+            "name": "issuerAuthenticationData",
+            "type": ["null", "string"],
+            "doc": "Data used by the issuer for authentication (P2S-00112)",
+            "default": null
+          },
+          {
+            "name": "messageReasonCode",
+            "type": "string",
+            "doc": "Reason for rejection if the transaction was declined (P2S-00128)"
+          },
+          {
+            "name": "pointOfServiceConditionCode",
+            "type": ["null", "string"],
+            "doc": "Condition of the transaction (e.g., standard, refund) (P2S-00094)",
+            "default": null
+          },
+          {
+            "name": "transactionNature",
+            "type": "string",
+            "doc": "Transaction type (Purchase, Load, etc.) (P2S-00053)"
+          },
+          {
+            "name": "usedKernelID",
+            "type": ["null", "string"],
+            "doc": "Identifier for the mobile device used for the transaction (P2S-00122)",
+            "default": null
+          },
+          {
+            "name": "uuidContainerCategory",
+            "type": ["null", "string"],
+            "doc": "3D Secure 2 transaction identifier category (P2S-00115)",
+            "default": null
+          },
+          {
+            "name": "uuidContainerValue",
+            "type": ["null", "string"],
+            "doc": "3D Secure 2 transaction identifier value (P2S-00115)",
+            "default": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "transactionDetails",
+      "type": {
+        "type": "record",
+        "name": "TransactionDetails",
+        "doc": "Transaction amount and processing details",
+        "fields": [
+          {
+            "name": "authorisedAmount",
+            "type": [
+              "null",
+              {
+                "type": "record",
+                "name": "AuthorisedAmountType",
+                "doc": "Authorized amount with currency",
+                "fields": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "type": "bytes",
+                      "logicalType": "decimal",
+                      "precision": 20,
+                      "scale": 10
+                    },
+                    "doc": "The amount authorized by the issuer (P2S-00126)"
+                  },
+                  {
+                    "name": "currency",
+                    "type": {
+                      "type": "string",
+                      "avro.java.string": "String"
+                    },
+                    "doc": "Currency of the authorized amount"
+                  }
+                ]
+              }
+            ],
+            "doc": "The amount authorized by the issuer (P2S-00126)",
+            "default": null
+          },
+          {
+            "name": "billingAmount",
+            "type": {
+              "type": "record",
+              "name": "BillingAmount",
+              "doc": "Billing currency amount details",
+              "fields": [
+                {
+                  "name": "amount",
+                  "type": {
+                    "type": "bytes",
+                    "logicalType": "decimal",
+                    "precision": 20,
+                    "scale": 10
+                  },
+                  "doc": "Amount billed in issuer currency (P2S-00075)"
+                },
+                {
+                  "name": "currency",
+                  "type": {
+                    "type": "string",
+                    "avro.java.string": "String"
+                  },
+                  "doc": "Billing currency (ISO4217) (P2S-00076)"
+                },
+                {
+                  "name": "currencyCode",
+                  "type": ["null", "string"],
+                  "doc": "The DCC currency used in the transaction (P2S-00039)",
+                  "default": null
+                },
+                {
+                  "name": "exchangeRate",
+                  "type": {
+                    "type": "bytes",
+                    "logicalType": "decimal",
+                    "precision": 20,
+                    "scale": 10
+                  },
+                  "doc": "Conversion rate (P2S-00082)"
+                }
+              ]
+            }
+          },
+          {
+            "name": "cardBrandApplied",
+            "type": "string",
+            "doc": "Scheme processed the transaction (P2S-00083)"
+          },
+          {
+            "name": "cardholderAuthenticationValue",
+            "type": ["null", "string"],
+            "doc": "Cardholder Authentication Verification Value (used in 3D Secure) (P2S-00114)",
+            "default": null
+          },
+          {
+            "name": "cardholderVerificationMethodResult",
+            "type": ["null", "string"],
+            "doc": "Authentication Method Indicator used in 3D Secure (e.g., biometric, PIN) (P2S-00117)",
+            "default": null
+          },
+          {
+            "name": "ecommerceIndicator",
+            "type": ["null", "string"],
+            "doc": "Electronic Commerce Indicator used in 3D Secure transactions (P2S-00119)",
+            "default": null
+          },
+          {
+            "name": "feesAmountPayable",
+            "type": [
+              "null",
+              {
+                "type": "record",
+                "name": "FeesAmountType",
+                "doc": "Fees amount with currency",
+                "fields": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "type": "bytes",
+                      "logicalType": "decimal",
+                      "precision": 20,
+                      "scale": 10
+                    },
+                    "doc": "The markup added to the DCC transaction (P2S-00040)"
+                  },
+                  {
+                    "name": "currency",
+                    "type": {
+                      "type": "string",
+                      "avro.java.string": "String"
+                    },
+                    "doc": "Currency of the fees amount"
+                  }
+                ]
+              }
+            ],
+            "doc": "The markup added to the DCC transaction (P2S-00040)",
+            "default": null
+          },
+          {
+            "name": "paymentUseCase",
+            "type": ["null", "string"],
+            "doc": "Recurring payment flag (P2S-00084)",
+            "default": null
+          },
+          {
+            "name": "replacementAmount",
+            "type": [
+              "null",
+              {
+                "type": "record",
+                "name": "ReplacementAmountType",
+                "doc": "Replacement amount with currency",
+                "fields": [
+                  {
+                    "name": "amount",
+                    "type": {
+                      "type": "bytes",
+                      "logicalType": "decimal",
+                      "precision": 20,
+                      "scale": 10
+                    },
+                    "doc": "Reversed amount (P2S-00049)"
+                  },
+                  {
+                    "name": "currency",
+                    "type": {
+                      "type": "string",
+                      "avro.java.string": "String"
+                    },
+                    "doc": "Currency of the replacement amount"
+                  }
+                ]
+              }
+            ],
+            "doc": "Reversed amount (P2S-00049)",
+            "default": null
+          },
+          {
+            "name": "saleReference",
+            "type": "string",
+            "doc": "Retrieval Reference Number (P2S-00078)"
+          },
+          {
+            "name": "totalAmount",
+            "type": {
+              "type": "record",
+              "name": "TotalAmount",
+              "doc": "Transaction amount details",
+              "fields": [
+                {
+                  "name": "amount",
+                  "type": {
+                    "type": "bytes",
+                    "logicalType": "decimal",
+                    "precision": 20,
+                    "scale": 10
+                  },
+                  "doc": "Amount based on transaction status (P2S-00060)"
+                },
+                {
+                  "name": "currency",
+                  "type": {
+                    "type": "string",
+                    "avro.java.string": "String"
+                  },
+                  "doc": "Currency of amount (ISO4217 or numeric) (P2S-00062)"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "transactionIdentification",
+      "type": {
+        "type": "record",
+        "name": "TransactionIdentification",
+        "doc": "Transaction identification information",
+        "fields": [
+          {
+            "name": "localDateTime",
+            "type": "string",
+            "doc": "Acceptor local time (P2S-00074)"
+          },
+          {
+            "name": "stampingReference",
+            "type": "string",
+            "doc": "Unique identifier for the clearing entry (P2S-00030)"
+          },
+          {
+            "name": "transactionReference",
+            "type": ["null", "string"],
+            "doc": "Internal reference number used by the merchant for the transaction (P2S-00010)",
+            "default": null
+          },
+          {
+            "name": "transmissionGmtDateTime",
+            "type": "string",
+            "doc": "UTC transmission datetime (P2S-00081)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "verification",
+      "type": {
+        "type": "record",
+        "name": "Verification",
+        "doc": "Cardholder verification data",
+        "fields": [
+          {
+            "name": "CardholderAuthenticationValueProcessingInfo",
+            "type": ["null", "string"],
+            "doc": "Indicates the result of 3D Secure authentication (e.g., successful, failed) (P2S-00110)",
+            "default": null
+          },
+          {
+            "name": "cardholderVerificationMethod",
+            "type": ["null", "string"],
+            "doc": "Authentication method used in the wallet transaction (e.g., biometric, PIN) (P2S-00073)",
+            "default": null
+          }
+        ]
+      }
+    }
+  ]
+}

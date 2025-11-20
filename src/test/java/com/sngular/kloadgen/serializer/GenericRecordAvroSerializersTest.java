@@ -76,9 +76,20 @@ public class GenericRecordAvroSerializersTest {
     AVRO_SCHEMA_PROCESSOR.processSchema(SchemaTypeEnum.AVRO, parsedSchema, confluentBaseSchemaMetadata, fieldValueMappings);
     final var generatedRecord = AVRO_SCHEMA_PROCESSOR.next();
 
-    final var message = serializer.serialize("the-topic", (GenericRecord) ((EnrichedRecord) generatedRecord).getGenericRecord());
+    final var genericRecord = (GenericRecord) ((EnrichedRecord) generatedRecord).getGenericRecord();
 
-    Assertions.assertThat(message).isNotNull();
+    // Debug output
+    System.out.println("Testing with serializer: " + serializer.getClass().getName());
+    System.out.println("Schema file: " + schemaFile.getName());
+    System.out.println("Generated record: " + genericRecord);
+
+    final var message = serializer.serialize("the-topic", genericRecord);
+
+    // Better error message
+    Assertions.assertThat(message)
+        .as("Serialization should not return null for schema %s with serializer %s",
+            schemaFile.getName(), serializer.getClass().getSimpleName())
+        .isNotNull();
   }
 
 

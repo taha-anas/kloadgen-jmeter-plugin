@@ -1,0 +1,976 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">false</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">stoptest</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <JavaSampler guiclass="JavaTestSamplerGui" testclass="JavaSampler" testname="Java Request" enabled="true">
+          <elementProp name="arguments" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="bootstrap.servers" elementType="Argument">
+                <stringProp name="Argument.name">bootstrap.servers</stringProp>
+                <stringProp name="Argument.value">localhost:9092</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="zookeeper.servers" elementType="Argument">
+                <stringProp name="Argument.name">zookeeper.servers</stringProp>
+                <stringProp name="Argument.value">localhost:29092</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="kafka.topic.name" elementType="Argument">
+                <stringProp name="Argument.name">kafka.topic.name</stringProp>
+                <stringProp name="Argument.value">p2s.input.raw</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="compression.type" elementType="Argument">
+                <stringProp name="Argument.name">compression.type</stringProp>
+                <stringProp name="Argument.value">none</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="batch.size" elementType="Argument">
+                <stringProp name="Argument.name">batch.size</stringProp>
+                <stringProp name="Argument.value">16384</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="linger.ms" elementType="Argument">
+                <stringProp name="Argument.name">linger.ms</stringProp>
+                <stringProp name="Argument.value">0</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="buffer.memory" elementType="Argument">
+                <stringProp name="Argument.name">buffer.memory</stringProp>
+                <stringProp name="Argument.value">33554432</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="acks" elementType="Argument">
+                <stringProp name="Argument.name">acks</stringProp>
+                <stringProp name="Argument.value">0</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="send.buffer.bytes" elementType="Argument">
+                <stringProp name="Argument.name">send.buffer.bytes</stringProp>
+                <stringProp name="Argument.value">131072</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="receive.buffer.bytes" elementType="Argument">
+                <stringProp name="Argument.name">receive.buffer.bytes</stringProp>
+                <stringProp name="Argument.value">32768</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="security.protocol" elementType="Argument">
+                <stringProp name="Argument.name">security.protocol</stringProp>
+                <stringProp name="Argument.value">PLAINTEXT</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="kerberos.auth.enabled" elementType="Argument">
+                <stringProp name="Argument.name">kerberos.auth.enabled</stringProp>
+                <stringProp name="Argument.value">NO</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="jaas.enabled" elementType="Argument">
+                <stringProp name="Argument.name">jaas.enabled</stringProp>
+                <stringProp name="Argument.value">NO</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="java.security.auth.login.config" elementType="Argument">
+                <stringProp name="Argument.name">java.security.auth.login.config</stringProp>
+                <stringProp name="Argument.value">&lt;JAAS File Location&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="java.security.krb5.conf" elementType="Argument">
+                <stringProp name="Argument.name">java.security.krb5.conf</stringProp>
+                <stringProp name="Argument.value">&lt;krb5.conf location&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="sasl.kerberos.service.name" elementType="Argument">
+                <stringProp name="Argument.name">sasl.kerberos.service.name</stringProp>
+                <stringProp name="Argument.value">kafka</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="sasl.mechanism" elementType="Argument">
+                <stringProp name="Argument.name">sasl.mechanism</stringProp>
+                <stringProp name="Argument.value">GSSAPI</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.enabled" elementType="Argument">
+                <stringProp name="Argument.name">ssl.enabled</stringProp>
+                <stringProp name="Argument.value">NO</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.key.password" elementType="Argument">
+                <stringProp name="Argument.name">ssl.key.password</stringProp>
+                <stringProp name="Argument.value">&lt;Key Password&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.keystore.location" elementType="Argument">
+                <stringProp name="Argument.name">ssl.keystore.location</stringProp>
+                <stringProp name="Argument.value">&lt;Keystore Location&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.keystore.password" elementType="Argument">
+                <stringProp name="Argument.name">ssl.keystore.password</stringProp>
+                <stringProp name="Argument.value">&lt;Keystore Password&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.truststore.location" elementType="Argument">
+                <stringProp name="Argument.name">ssl.truststore.location</stringProp>
+                <stringProp name="Argument.value">&lt;Truststore Location&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.truststore.password" elementType="Argument">
+                <stringProp name="Argument.name">ssl.truststore.password</stringProp>
+                <stringProp name="Argument.value">&lt;Truststore Password&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="client.id" elementType="Argument">
+                <stringProp name="Argument.name">client.id</stringProp>
+                <stringProp name="Argument.value">${__threadNum}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="security.providers" elementType="Argument">
+                <stringProp name="Argument.name">security.providers</stringProp>
+                <stringProp name="Argument.value"></stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.enabled.protocols" elementType="Argument">
+                <stringProp name="Argument.name">ssl.enabled.protocols</stringProp>
+                <stringProp name="Argument.value">TLSv1.2,TLSv1.3</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.endpoint.identification.algorithm" elementType="Argument">
+                <stringProp name="Argument.name">ssl.endpoint.identification.algorithm</stringProp>
+                <stringProp name="Argument.value">https</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.keymanager.algorithm" elementType="Argument">
+                <stringProp name="Argument.name">ssl.keymanager.algorithm</stringProp>
+                <stringProp name="Argument.value">SunX509</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.keystore.type" elementType="Argument">
+                <stringProp name="Argument.name">ssl.keystore.type</stringProp>
+                <stringProp name="Argument.value">JKS</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.provider" elementType="Argument">
+                <stringProp name="Argument.name">ssl.provider</stringProp>
+                <stringProp name="Argument.value"></stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="ssl.protocol" elementType="Argument">
+                <stringProp name="Argument.name">ssl.protocol</stringProp>
+                <stringProp name="Argument.value">TLSv1.3</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="auto.register.schemas" elementType="Argument">
+                <stringProp name="Argument.name">auto.register.schemas</stringProp>
+                <stringProp name="Argument.value">false</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="apicurio.avro.confluent.compatibility" elementType="Argument">
+                <stringProp name="Argument.name">apicurio.avro.confluent.compatibility</stringProp>
+                <stringProp name="Argument.value">NO</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+              <elementProp name="apicurio.avro.header.id" elementType="Argument">
+                <stringProp name="Argument.name">apicurio.avro.header.id</stringProp>
+                <stringProp name="Argument.value">YES</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="classname">com.sngular.kloadgen.sampler.KafkaProducerSampler</stringProp>
+        </JavaSampler>
+        <hashTree>
+          <com.sngular.kloadgen.config.schemaregistry.SchemaRegistryConfigElement guiclass="TestBeanGUI" testclass="com.sngular.kloadgen.config.schemaregistry.SchemaRegistryConfigElement" testname="Schema Registry Config Element">
+            <stringProp name="schemaRegistryName">Confluent</stringProp>
+            <collectionProp name="schemaRegistryProperties">
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.auth.enabled</stringProp>
+                <stringProp name="propertyValue">NO</stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.auth.method</stringProp>
+                <stringProp name="propertyValue">BASIC</stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.username</stringProp>
+                <stringProp name="propertyValue">&lt;username&gt;</stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.password</stringProp>
+                <stringProp name="propertyValue">&lt;password&gt;</stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.bearer</stringProp>
+                <stringProp name="propertyValue">&lt;bearer&gt;</stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.ssl.keystore.location</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.ssl.keystore.password</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.ssl.truststore.location</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">schema.registry.ssl.truststore.password</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">ssl.keystore.location</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">ssl.keystore.password</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">ssl.truststore.location</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">ssl.truststore.password</stringProp>
+                <stringProp name="propertyValue"></stringProp>
+              </elementProp>
+              <elementProp name="Config properties" elementType="com.sngular.kloadgen.model.PropertyMapping" testname="Config properties">
+                <stringProp name="propertyName">avro.use.logical.type.converters</stringProp>
+                <stringProp name="propertyValue">true</stringProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="schemaRegistryUrl">http://localhost:8081</stringProp>
+          </com.sngular.kloadgen.config.schemaregistry.SchemaRegistryConfigElement>
+          <hashTree/>
+          <com.sngular.kloadgen.config.valueserialized.ValueSerializedConfigElement guiclass="TestBeanGUI" testclass="com.sngular.kloadgen.config.valueserialized.ValueSerializedConfigElement" testname="KLG - Value Schema Serializer Config">
+            <stringProp name="valueNameStrategy">io.confluent.kafka.serializers.subject.TopicNameStrategy</stringProp>
+            <collectionProp name="valueSchemaProperties">
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">acquirer.bankIdentificationNumber</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">88888</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">acquirer.InstitutionId</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">BANK001</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">acquirer.postalAddress.countryCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">FR</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">acquirer.settlementCurrencyCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">EUR</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">card.applicationInterchangeProfile</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">1E00</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">card.issuerBIN</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">22313544</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">card.primarylAccountNumber4D</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">2292-4700-XXXX-1122</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">chargebackData.chargebackId</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">CB123456789</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">chargebackData.reasonCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">4855</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">chargebackData.representmentReasonCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">REP001</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">chargebackData.representmentSettlementDate</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">2024-01-15</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">disputeData.creationDateTime</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">2024-01-10T10:30:00Z</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">disputeData.disputeQualification</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">Fraud</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">disputeData.totalAmount.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">disputeData.totalAmount.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.applicationCryptogram</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">1234567890ABCDEF</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.cryptogramInformationData</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">80</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.issuerActionCodeDefault</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">FC50AC0000</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.issuerActionCodeOnline</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">FC50BC0000</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.issuerActionCodeDenial</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">0000000000</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.issuerApplicationData</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">0110A04003220000000000000000000000FF</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">emv.randomNumber</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">12AB34CD</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">merchant.merchantCategoryCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">5661</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">merchant.merchantProcessingId</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">MERCH123456</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">merchant.merchantProcessingName</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">Chaussures Online Store</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">merchant.postalAddress.countryCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">AD</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">merchant.postalAddress.townName</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">Munich</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">originalTransactionData.transactionReference</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">TXN987654321</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">response.authorisationCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">123456</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">response.responseCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">00</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">sponsoredMerchant.finalMerchantId</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">SUBMERCH001</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">terminal.countryCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">FR</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">terminal.terminalCapabilities</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">EMV</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">terminal.terminalID</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">TERM001234</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">threeDs.threeDsProtocolVersion</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">threeDs.threeDsResultsCardholderAuthentication</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">token.tokenPrimaryAccountNumber</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.cardDataEntryMode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">MAGS</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.cardholdeVerificationMethod</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">05</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.cardPresent</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">boolean</stringProp>
+                <stringProp name="fieldValuesList">true</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.clearingLifeCycle</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">CHBK</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.electronicCommerceAuthentication</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.issuerAuthenticationData</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.messageReasonCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">1100</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.pointOfServiceConditionCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.transactionNature</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">CRED</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.usedKernelID</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">A0000000041010</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.uuidContainerCategory</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">01</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionContext.uuidContainerValue</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">550e8400-e29b-41d4-a716-446655440000</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.totalAmount.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList">[10]</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.totalAmount.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">EUR</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.authorisedAmount.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.authorisedAmount.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.billingAmount.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList">10.0000000000</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.billingAmount.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">EUR</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.billingAmount.currencyCode</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">978</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.billingAmount.exchangeRate</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList">1.0000000000</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.cardBrandApplied</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">MASTERCARD</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.cardholderAuthenticationValue</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.cardholderVerificationMethodResult</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.ecommerceIndicator</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">05</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.feesAmountPayable.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.feesAmountPayable.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.paymentUseCase</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">R</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.replacementAmount.amount</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">bytes_decimal</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.replacementAmount.currency</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionDetails.saleReference</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">123456789012</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionIdentification.localDateTime</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">2025-08-01T14:30:00</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionIdentification.stampingReference</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">STAMP123456789</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionIdentification.transactionReference</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">MERCH_REF_001</stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">transactionIdentification.transmissionGmtDateTime</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList">2025-08-01T19:30:00Z</stringProp>
+                <boolProp name="required">true</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">verification.CardholderAuthenticationValueProcessingInfo</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+              <elementProp name="" elementType="com.sngular.kloadgen.model.FieldValueMapping">
+                <stringProp name="fieldName">verification.cardholderVerificationMethod</stringProp>
+                <intProp name="valueLength">0</intProp>
+                <stringProp name="fieldType">string</stringProp>
+                <stringProp name="fieldValuesList"></stringProp>
+                <boolProp name="required">false</boolProp>
+                <boolProp name="ancestorRequired">true</boolProp>
+              </elementProp>
+            </collectionProp>
+            <stringProp name="valueSchemaType">AVRO</stringProp>
+            <stringProp name="valueSerializerConfiguration">io.confluent.kafka.serializers.KafkaAvroSerializer</stringProp>
+            <stringProp name="valueSubjectName">p2s.input.raw-value</stringProp>
+          </com.sngular.kloadgen.config.valueserialized.ValueSerializedConfigElement>
+          <hashTree/>
+          <com.sngular.kloadgen.config.keysimple.KeySimpleConfigElement guiclass="TestBeanGUI" testclass="com.sngular.kloadgen.config.keysimple.KeySimpleConfigElement" testname="KLG - Simple Key Config">
+            <stringProp name="keySerializerConfiguration">org.apache.kafka.common.serialization.StringSerializer</stringProp>
+            <stringProp name="keyType">string</stringProp>
+            <stringProp name="keyValue">1</stringProp>
+          </com.sngular.kloadgen.config.keysimple.KeySimpleConfigElement>
+          <hashTree/>
+          <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+            <boolProp name="ResultCollector.error_logging">false</boolProp>
+            <objProp>
+              <name>saveConfig</name>
+              <value class="SampleSaveConfiguration">
+                <time>true</time>
+                <latency>true</latency>
+                <timestamp>true</timestamp>
+                <success>true</success>
+                <label>true</label>
+                <code>true</code>
+                <message>true</message>
+                <threadName>true</threadName>
+                <dataType>true</dataType>
+                <encoding>false</encoding>
+                <assertions>true</assertions>
+                <subresults>true</subresults>
+                <responseData>false</responseData>
+                <samplerData>false</samplerData>
+                <xml>false</xml>
+                <fieldNames>true</fieldNames>
+                <responseHeaders>false</responseHeaders>
+                <requestHeaders>false</requestHeaders>
+                <responseDataOnError>false</responseDataOnError>
+                <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+                <assertionsResultsToSave>0</assertionsResultsToSave>
+                <bytes>true</bytes>
+                <sentBytes>true</sentBytes>
+                <url>true</url>
+                <fileName>true</fileName>
+                <threadCounts>true</threadCounts>
+                <idleTime>true</idleTime>
+                <connectTime>true</connectTime>
+              </value>
+            </objProp>
+            <stringProp name="filename"></stringProp>
+          </ResultCollector>
+          <hashTree/>
+          <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+            <boolProp name="ResultCollector.error_logging">false</boolProp>
+            <objProp>
+              <name>saveConfig</name>
+              <value class="SampleSaveConfiguration">
+                <time>true</time>
+                <latency>true</latency>
+                <timestamp>true</timestamp>
+                <success>true</success>
+                <label>true</label>
+                <code>true</code>
+                <message>true</message>
+                <threadName>true</threadName>
+                <dataType>true</dataType>
+                <encoding>false</encoding>
+                <assertions>true</assertions>
+                <subresults>true</subresults>
+                <responseData>false</responseData>
+                <samplerData>false</samplerData>
+                <xml>false</xml>
+                <fieldNames>true</fieldNames>
+                <responseHeaders>false</responseHeaders>
+                <requestHeaders>false</requestHeaders>
+                <responseDataOnError>false</responseDataOnError>
+                <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+                <assertionsResultsToSave>0</assertionsResultsToSave>
+                <bytes>true</bytes>
+                <sentBytes>true</sentBytes>
+                <url>true</url>
+                <threadCounts>true</threadCounts>
+                <idleTime>true</idleTime>
+                <connectTime>true</connectTime>
+              </value>
+            </objProp>
+            <stringProp name="filename"></stringProp>
+          </ResultCollector>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="StatVisualizer" testclass="ResultCollector" testname="Aggregate Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>false</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

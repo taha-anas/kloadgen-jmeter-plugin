@@ -23,6 +23,7 @@ import com.sngular.kloadgen.loadgen.BaseLoadGenerator;
 import com.sngular.kloadgen.model.HeaderMapping;
 import com.sngular.kloadgen.randomtool.generator.StatelessGeneratorTool;
 import com.sngular.kloadgen.schemaregistry.SchemaRegistryFactory;
+import com.sngular.kloadgen.serializer.AvroSerializersUtil;
 import com.sngular.kloadgen.serializer.EnrichedRecord;
 import com.sngular.kloadgen.util.ProducerKeysHelper;
 import com.sngular.kloadgen.util.PropsKeysHelper;
@@ -75,6 +76,10 @@ public final class KafkaProducerSampler extends AbstractJavaSamplerClient implem
 
   @Override
   public void setupTest(final JavaSamplerContext context) {
+    // Setup logical type conversions for Avro (including decimal) BEFORE creating serializers
+    // This ensures that both KLoadGen and Confluent serializers can properly handle logical types
+    AvroSerializersUtil.setupLogicalTypesConversion();
+
     props = JMeterContextService.getContext().getProperties();
     final var vars = JMeterContextService.getContext().getVariables();
     generator = SamplerUtil.configureValueGenerator(props);

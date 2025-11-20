@@ -9,22 +9,37 @@ import java.math.RoundingMode;
 
 public final class AvroSerializersUtil {
 
+  private static volatile boolean conversionsSetup = false;
+
   private AvroSerializersUtil() {
   }
 
   public static void setupLogicalTypesConversion() {
-    final var genericData = GenericData.get();
+    // Only setup once to avoid adding duplicate conversions
+    if (conversionsSetup) {
+      return;
+    }
 
-    genericData.addLogicalTypeConversion(new TimeConversions.DateConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.LocalTimestampMicrosConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.LocalTimestampMillisConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.TimeMicrosConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.TimeMillisConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.TimestampMicrosConversion());
-    genericData.addLogicalTypeConversion(new TimeConversions.TimestampMillisConversion());
+    synchronized (AvroSerializersUtil.class) {
+      if (conversionsSetup) {
+        return;
+      }
 
-    genericData.addLogicalTypeConversion(new Conversions.DecimalConversion());
-    genericData.addLogicalTypeConversion(new Conversions.UUIDConversion());
+      final var genericData = GenericData.get();
+
+      genericData.addLogicalTypeConversion(new TimeConversions.DateConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.LocalTimestampMicrosConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.LocalTimestampMillisConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.TimeMicrosConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.TimeMillisConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.TimestampMicrosConversion());
+      genericData.addLogicalTypeConversion(new TimeConversions.TimestampMillisConversion());
+
+      genericData.addLogicalTypeConversion(new Conversions.DecimalConversion());
+      genericData.addLogicalTypeConversion(new Conversions.UUIDConversion());
+
+      conversionsSetup = true;
+    }
   }
 
 
