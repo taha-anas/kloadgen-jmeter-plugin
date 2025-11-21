@@ -311,7 +311,7 @@ public final class SamplerUtil {
     return props;
   }
 
-  private static void verifySecurity(final JavaSamplerContext context, final Properties props) {
+  static void verifySecurity(final JavaSamplerContext context, final Properties props) {
     if (ProducerKeysHelper.FLAG_YES.equalsIgnoreCase(context.getParameter(ProducerKeysHelper.SSL_ENABLED))) {
 
       props.put(SslConfigs.SSL_KEY_PASSWORD_CONFIG, context.getParameter(SslConfigs.SSL_KEY_PASSWORD_CONFIG));
